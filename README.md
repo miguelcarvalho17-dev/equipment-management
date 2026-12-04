@@ -66,7 +66,7 @@ More detail: the [architecture overview](docs/architecture/README.md) (modules, 
 Features are built with [Claude Code](https://claude.com/claude-code) and a small agent team. The configuration lives in [`.claude/`](.claude/), and the rules every agent follows are in [`CLAUDE.md`](CLAUDE.md).
 
 - **Agents** ([`.claude/agents/`](.claude/agents/)): `al-planner` turns a request into a verified plan, `al-developer` implements and compiles it, `al-reviewer` checks the diff independently, and `al-docs` writes the changelog and docs. Each runs in its own context with only the tools it needs.
-- **Skills** ([`.claude/skills/`](.claude/skills/)): `al-feature` runs the pipeline (plan → user approval → code → review → docs), `al-patterns` holds the AL conventions with examples, and `al-review-checklist` is the reviewer's checklist.
+- **Skills** ([`.claude/skills/`](.claude/skills/)): `al-feature` runs the pipeline (plan → user approval → code → review → docs), `al-patterns` holds the AL conventions with examples, `al-review-checklist` is the reviewer's checklist, and `close-feature` posts the closing comments on a merged feature's issue.
 - **Hooks** ([`.claude/hooks/`](.claude/hooks/), wired in [`.claude/settings.json`](.claude/settings.json)): block commits and pushes on or to `main`, run `repo_checks.py` before a commit or push, and ask before `app.json`, `AppSourceCop.json` or a ruleset is edited. Publishing and sign-in tools of the AL MCP server are denied.
 - **MCP servers** ([`.mcp.json`](.mcp.json)): the AL Language server (compile, diagnostics, symbol search) and Microsoft Learn.
 
