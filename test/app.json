@@ -2,7 +2,7 @@
   "id": "eef4c303-e1d4-40b5-bc85-dd8bec4e0748",
   "name": "Equipment Management Tests",
   "publisher": "Miguel Carvalho",
-  "version": "1.0.0.0",
+  "version": "1.1.0.0",
   "brief": "Automated tests for Equipment Management.",
   "description": "Test codeunits for the Equipment Management app.",
   "privacyStatement": "",
@@ -15,7 +15,7 @@
       "id": "e6c30407-ec71-4f48-a790-70da80abc992",
       "name": "Equipment Management",
       "publisher": "Miguel Carvalho",
-      "version": "1.0.0.0"
+      "version": "29.1.0.0"
     },
     {
       "id": "dd0be2ea-f733-4d65-bb34-a28f4624fb14",
@@ -28,9 +28,14 @@
   "platform": "1.0.0.0",
   "application": "29.0.0.0",
   "idRanges": [
-    { "from": 50150, "to": 50199 }
+    {
+      "from": 50150,
+      "to": 50199
+    }
   ],
   "runtime": "18.0",
   "target": "Cloud",
-  "features": [ "NoImplicitWith" ]
+  "features": [
+    "NoImplicitWith"
+  ]
 }
