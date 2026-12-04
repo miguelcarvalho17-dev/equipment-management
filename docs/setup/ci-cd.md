@@ -1,6 +1,6 @@
 # CI/CD process
 
-> Applies to Equipment Management 29.0.0.0 (not released). Facts are taken from the repository on branch feature/FR-060-developer-documentation; nothing is verified in a Business Central sandbox.
+> Applies to Equipment Management 29.0 (released as 29.0.128 on 2026-12-04). Facts are taken from the repository on branch feature/FR-060-developer-documentation; nothing is verified in a Business Central sandbox.
 
 The repository is built, analysed and tested by AL-Go for GitHub (AppSource template, AL-Go v10.0) and by one extra workflow with repository rules. This page lists the workflows, the settings, the pull request pipeline, the versioning and how to read results.
 
@@ -114,8 +114,10 @@ Summary of [FR-049](../features/FR-049-release-management.md):
 - **Version checks** VER1 to VER7 run in Repo checks (check 6): four-part version, Build and Revision are 0, `repoVersion` matches, strategy 0, the test app depends on the app, the version does not go down, and a warning when Major or Minor is raised.
 - **Schema checks** SCH00 to SCH14 run in Repo checks (check 8, FR-062) on pull requests only. They compare the `app/` AL source with `main`. An error fails the check; a warning is shown as an annotation. Accepted breaking changes are listed in `.github/schema/accepted-breaking-changes.json`. See [FR-062](../features/FR-062-breaking-change-validation.md).
 - **Dependency checks** DEP1 to DEP6 run in Repo checks (check 9, FR-063). DEP6 warns on pull requests when a dependency, `application`, `platform` or `runtime` changes. See [Dependencies](../architecture/dependencies.md).
-- **Release procedure** (not run for this repository): latest CI/CD run on `main` is green; check the upgrade steps; run **Create release** with `buildVersion` `latest`, tag `<Major>.<Minor>.<Build>`, `releaseType` `Release` and `updateVersionNumber` `+0.1`; merge the version-bump pull request; upload the `.app` to Partner Center manually (publishing is not automated).
-- **No release exists yet.** `CreateRelease.yaml` and `IncrementVersionNumber.yaml` were never run.
+- **Release procedure**: latest CI/CD run on `main` is green; check the upgrade steps; run **Create release** with `buildVersion` `latest`, tag `<Major>.<Minor>.<Build>`, `releaseType` `Release` and `updateVersionNumber` `+0.1`; merge the version-bump pull request; upload the `.app` to Partner Center manually (publishing is not automated).
+- **First release:** [29.0.128](https://github.com/miguelcarvalho17-dev/equipment-management/releases/tag/29.0.128) on 2026-12-04. Two things to know from it:
+  - Create release refuses a build when `main` has moved since the last green CI/CD run, even for markdown-only commits (CI/CD skips those). Run **CI/CD** manually on `main` right before Create release.
+  - The repository does not allow GitHub Actions to create pull requests, so the workflow pushes the `increment-version-number/main/...` branch but does not open the version-bump pull request. Open it by hand from that branch (PR #167 for 29.1).
 
 ## Reading results
 

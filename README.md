@@ -85,12 +85,12 @@ Full development setup and contribution workflow: [`docs/setup/README.md`](docs/
 | **V4** | Production readiness: feature management, setup, upgrade, tests, CI/CD, telemetry, performance, localization, security and data review, documentation, code quality, dependencies, interfaces | FR-042 to FR-065 | Built |
 | **Demo data** | Sample equipment for demos | FR-066 | Built |
 
-**Next:** location tracking, the first release and the AppSource submission. **Out of scope:** depreciation and fixed-asset accounting, purchasing workflows, and mobile or barcode scanning.
+**Released:** [29.0.128](https://github.com/miguelcarvalho17-dev/equipment-management/releases/tag/29.0.128), the first GitHub release (2026-12-04). **Next:** location tracking and the AppSource submission. **Out of scope:** depreciation and fixed-asset accounting, purchasing workflows, and mobile or barcode scanning.
 
 **Known limits**
 - The sandbox results are not yet written into the feature documents: many still say "not verified in a sandbox" and carry `TODO(verify)` markers. The remaining open items are in [`docs/TODO.md`](docs/TODO.md).
 - Test coverage is below the targets (Business Logic about 58% procedure reach); API pages are covered by table-level tests only, not HTTP tests.
-- Not ready for AppSource: demo ID range, empty marketplace properties in `app.json`, no release or baseline yet.
+- Not ready for AppSource: demo ID range, empty marketplace properties in `app.json`, no AppSource baseline yet.
 - The pt-PT and es-ES translations have not been reviewed by native speakers.
 
 ## Technologies Used

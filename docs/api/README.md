@@ -1,6 +1,6 @@
 # API overview
 
-> Applies to Equipment Management 29.0.0.0 (not released). Facts are taken from the repository on branch feature/FR-060-developer-documentation; nothing is verified in a Business Central sandbox.
+> Applies to Equipment Management 29.0 (released as 29.0.128 on 2026-12-04). Facts are taken from the repository on branch feature/FR-060-developer-documentation; nothing is verified in a Business Central sandbox.
 
 Equipment Management has four REST API pages (v1.0), a set of AL events for partner extensions, two external business events for Power Automate and an integration event outbox that external systems poll through the API. None of the API calls was tested against a running Business Central environment. This page is the entry point; the detail is in [endpoints](endpoints.md) and [events](events.md).
 

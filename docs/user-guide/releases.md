@@ -1,11 +1,11 @@
 # Releases
 
-This article lists what is in Equipment Management 29.0.0.0. The version is not released yet, and nothing is verified in a Business Central sandbox. The entries summarize the release notes of the change history.
+This article lists what is in Equipment Management 29.0, the first release ([29.0.128](https://github.com/miguelcarvalho17-dev/equipment-management/releases/tag/29.0.128), 2026-12-04). The entries summarize the release notes of the change history.
 
 **In this article**
-- [29.0.0.0 (not released yet)](#29000-not-released-yet)
+- [29.0.128 (first release)](#290128-first-release)
 
-## 29.0.0.0 (not released yet)
+## 29.0.128 (first release)
 
 ### Equipment register and assignments
 
@@ -81,7 +81,7 @@ This article lists what is in Equipment Management 29.0.0.0. The version is not 
 ## What to know
 
 - Contributor-only changes, such as tests, the build pipeline and code quality checks, do not change the app for users and are not listed.
-- The version stays 29.0.0.0 for all changes until the first release.
+- All changes up to FR-066 are in 29.0.128. Later changes go into 29.1.
 
 ## Related
 

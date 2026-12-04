@@ -1,6 +1,6 @@
 # Architecture overview
 
-> Applies to Equipment Management 29.0.0.0 (not released). Facts are taken from the repository on branch feature/FR-060-developer-documentation; nothing is verified in a Business Central sandbox.
+> Applies to Equipment Management 29.0 (released as 29.0.128 on 2026-12-04). Facts are taken from the repository on branch feature/FR-060-developer-documentation; nothing is verified in a Business Central sandbox.
 
 Equipment Management is one AL extension (`app/`) with a separate test extension (`test/`). It extends Business Central only through events and extension objects. This page describes the platform settings, the design principles, the functional modules, the data model, the main flows and the points where the app touches standard Business Central.
 

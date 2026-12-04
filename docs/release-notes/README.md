@@ -1,6 +1,6 @@
 # Release notes
 
-> Applies to Equipment Management 29.0.0.0 (not released). Facts are taken from the repository on branch feature/FR-060-developer-documentation; nothing is verified in a Business Central sandbox.
+> Applies to Equipment Management 29.0 (released as 29.0.128 on 2026-12-04). Facts are taken from the repository on branch feature/FR-060-developer-documentation; nothing is verified in a Business Central sandbox.
 
 This page is the index of everything that describes a change or a release of Equipment Management. The files stay where they are, because the CHANGELOG, the plans and `repo_checks.py` refer to their current paths.
 
@@ -13,7 +13,7 @@ This page is the index of everything that describes a change or a release of Equ
 
 ## Current version
 
-The app version is **29.0.0.0** (`app/app.json`). It is **not released**: no GitHub release exists and nothing was submitted to AppSource. Every feature since FR-001 is part of 29.0.0.0, which stays unchanged until the owner decides on a first release ([AppSource readiness](../architecture/appsource-readiness.md)).
+The first release is **[29.0.128](https://github.com/miguelcarvalho17-dev/equipment-management/releases/tag/29.0.128)** (GitHub release, 2026-12-04, CI/CD run #128 on `main`). It contains every feature from FR-001 to FR-066. Nothing was submitted to AppSource ([AppSource readiness](../architecture/appsource-readiness.md)). After the release, `main` moves to 29.1 through the version-bump pull request.
 
 ## Where release information lives
 
@@ -22,7 +22,7 @@ The app version is **29.0.0.0** (`app/app.json`). It is **not released**: no Git
 | [`CHANGELOG.md`](../../CHANGELOG.md) | The change history, newest first, one section per requirement, grouped by Added, Changed, Fixed and Obsolete, with a "Release notes:" paragraph and a "Note:" line. It must stay at the repository root (`repo_checks.py` check 2 reads it there). |
 | [`docs/user-guide/releases.md`](../user-guide/releases.md) | The user-facing summary of what is in 29.0.0.0, written for end users and administrators. Part of the user guide's page chain, so it is not moved. |
 | [`.github/RELEASENOTES.copy.md`](../../.github/RELEASENOTES.copy.md) | A copy of the release notes of the AL-Go for GitHub template (v10.0 and earlier). It describes the pipeline tooling, not this app. |
-| GitHub Releases | None yet. The first release is created with the **Create release** workflow ([CI/CD](../setup/ci-cd.md#versioning-and-releases)). |
+| GitHub Releases | [29.0.128](https://github.com/miguelcarvalho17-dev/equipment-management/releases/tag/29.0.128), the first release, with the app and test app packages. Created with the **Create release** workflow ([CI/CD](../setup/ci-cd.md#versioning-and-releases)). |
 | Feature docs and help articles | Per requirement, in [`docs/features/`](../features/) and [`docs/help/`](../help/). |
 
 ## Versioning policy

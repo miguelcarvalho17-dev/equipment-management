@@ -1,6 +1,6 @@
 # Development environment and contribution workflow
 
-> Applies to Equipment Management 29.0.0.0 (not released). Facts are taken from the repository on branch feature/FR-060-developer-documentation; nothing is verified in a Business Central sandbox.
+> Applies to Equipment Management 29.0 (released as 29.0.128 on 2026-12-04). Facts are taken from the repository on branch feature/FR-060-developer-documentation; nothing is verified in a Business Central sandbox.
 
 This page explains how to get the code, build it, run the repository checks locally and contribute a change. The build and test pipeline is in [CI/CD](ci-cd.md).
 

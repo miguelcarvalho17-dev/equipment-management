@@ -1,6 +1,9 @@
 # Changelog
 Newest first. Grouped by Added / Changed / Fixed / Obsolete.
 
+## Release 29.0.128 (2026-12-04)
+First GitHub release: [29.0.128](https://github.com/miguelcarvalho17-dev/equipment-management/releases/tag/29.0.128), from CI/CD run #128 on `main` (587 tests, 587 passed). It contains every section below, FR-001 to FR-066. `main` moves to 29.1 with the version-bump pull request #167. Not submitted to AppSource.
+
 ## FR-065 Dependency Inversion (version stays 29.0.0.0, no bump)
 ### Added
 - Contributor-facing feature availability interface "EQM IFeature Availability". The equipment business logic asks whether a feature is turned on through it, so tests can replace the answer. Feature doc docs/features/FR-065-dependency-inversion.md. Help docs/help/FR-065-dependency-inversion.md.
