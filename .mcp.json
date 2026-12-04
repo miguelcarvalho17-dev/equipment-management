@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "al": {
-      "command": "/Users/miguelcarvalho/.local/bin/al-mcp",
+      "command": "${HOME}/.local/bin/al-mcp",
       "args": []
     },
     "microsoft-learn": {
