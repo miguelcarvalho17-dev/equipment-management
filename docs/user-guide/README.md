@@ -1,6 +1,6 @@
 # Equipment Management user guide
 
-Applies to Equipment Management 29.0.0.0, which is not released yet. The steps are not verified in a Business Central sandbox.
+Applies to Equipment Management 29.0, released as 29.0.128 on 2026-12-04.
 
 This guide explains how to use Equipment Management in Business Central. It is for the people who use the app every day, for managers, for administrators and for integrators.
 

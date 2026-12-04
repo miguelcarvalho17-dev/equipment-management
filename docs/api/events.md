@@ -1,6 +1,6 @@
 # Events
 
-> Applies to Equipment Management 29.0.0.0 (not released). Facts are taken from the repository on branch feature/FR-060-developer-documentation; nothing is verified in a Business Central sandbox.
+> Applies to Equipment Management 29.0 (released as 29.0.128 on 2026-12-04). Facts are taken from the repository on branch feature/FR-060-developer-documentation; nothing is verified in a Business Central sandbox.
 
 Partner extensions can react to Equipment Management through AL events. This page lists every published event with its signature copied from `app/src`: five business events, nineteen process hooks and two external business events for Power Automate. Once the app is released these signatures never change.
 

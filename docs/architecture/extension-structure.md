@@ -1,6 +1,6 @@
 # Extension structure
 
-> Applies to Equipment Management 29.0.0.0 (not released). Facts are taken from the repository on branch feature/FR-060-developer-documentation; nothing is verified in a Business Central sandbox.
+> Applies to Equipment Management 29.0 (released as 29.0.128 on 2026-12-04). Facts are taken from the repository on branch feature/FR-060-developer-documentation; nothing is verified in a Business Central sandbox.
 
 This page describes the repository layout, the app and test folders, the naming and ID rules, and lists every AL object of the app and the test app. The object tables are generated from the source with a script, not typed by hand, and they are reviewed against `app/src` and `test/src` in each change.
 

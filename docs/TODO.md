@@ -448,7 +448,7 @@ Source: `docs/features/FR-049-release-management.md`, `docs/plans/FR-049-release
 - [ ] After the merge: the main CI/CD artifacts are named `equipment-management-main-Apps-29.0.<run>.0`. Record one run number here.
 - [ ] On the first version-bump pull request: VER3 passes and the checks run. If no checks start, close and reopen the pull request.
 - [ ] Reviewer MINOR m1, open: `version_check.py` fails with a traceback when `app.json` is valid JSON but not an object (for example `[]`). Fix it with a unit test in `test_version_check.py`.
-- [ ] First release = phase 2 of FR-049 (user decision). Run it only after a green `main` run with the 29.0 artifact names, or pass an explicit `buildVersion`.
+- [x] (done 2026-12-04, release 29.0.128, bump PR #167) First release = phase 2 of FR-049 (user decision). Run it only after a green `main` run with the 29.0 artifact names, or pass an explicit `buildVersion`.
 
 ## FR-050 checks (tests not executed; sandbox check pending)
 Source: `docs/features/FR-050-application-telemetry.md`, `docs/plans/FR-050-application-telemetry.md`. No separate AppSource validation ran.

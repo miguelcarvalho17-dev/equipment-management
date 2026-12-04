@@ -29,9 +29,9 @@ The test app keeps its own version (1.0.x). It is never submitted to AppSource, 
 Before FR-049 the artifact name carried `1.0.<run>.0` and the `.app` carried `29.0.<run>.0`. The two numbers did not match. The `.app` version was always right. FR-049 aligns the artifact names with it.
 
 ## Release procedure
-Follow these steps for a release to AppSource. This is the procedure. It has not been run for this repository yet.
+Follow these steps for a release to AppSource. This is the procedure. It was first run for [29.0.128](https://github.com/miguelcarvalho17-dev/equipment-management/releases/tag/29.0.128) on 2026-12-04; see [CI/CD](../setup/ci-cd.md#versioning-and-releases) for what that run showed.
 
-1. Make sure the latest CI/CD run on `main` is green.
+1. Make sure the latest CI/CD run on `main` is green and built the current `main` commit. If markdown-only commits came after it, run **CI/CD** manually first.
 2. Check the FR-044 upgrade checklist for every release after 29.0.0.0. Each release that changes data needs an upgrade codeunit. See `docs/features/FR-044-data-upgrade-support.md`, "How to add an upgrade step".
 3. Run the **Create release** workflow manually from the Actions tab with these inputs:
    - `buildVersion`: `latest` (the artifacts of the latest green CI/CD run on `main`);
@@ -39,7 +39,7 @@ Follow these steps for a release to AppSource. This is the procedure. It has not
    - `name`: `Equipment Management 29.0.57`;
    - `releaseType`: `Release`;
    - `updateVersionNumber`: `+0.1`.
-4. Review and merge the version-bump pull request that the workflow opens. The version checks (VER1 to VER7) run on it.
+4. Review and merge the version-bump pull request. The workflow cannot open it in this repository (GitHub Actions may not create pull requests), so open it by hand from the `increment-version-number/main/...` branch. The version checks (VER1 to VER7) run on it.
 5. Upload the `.app` to Partner Center manually. Publishing to AppSource is not automated (see "Out of scope").
 
 Partner Center rejects a second upload of the same version with different content. Strategy 0 gives each CI/CD run a new Build number, so each run has a unique version.
@@ -100,7 +100,7 @@ Gate result: all three checks match the plan. No fallback was needed.
 
 ## Open items
 - **m1 (reviewer MINOR, open):** `version_check.py` crashes when `app/app.json` or `test/app.json` contains valid JSON that is not an object, for example `[]`. The script catches only parse errors. Fix: check that the loaded value is a dict before reading it. The fix needs a new unit test.
-- The first release is phase 2. It is a user decision. See `docs/TODO.md`, section "FR-049 checks".
+- Phase 2 done: first release [29.0.128](https://github.com/miguelcarvalho17-dev/equipment-management/releases/tag/29.0.128) on 2026-12-04, version-bump pull request #167 to 29.1.
 
 ## Out of scope
 - Bumping the version in `app/app.json` or `test/app.json`. The app stays at 29.0.0.0.

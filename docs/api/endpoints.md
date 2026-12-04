@@ -1,6 +1,6 @@
 # Endpoints
 
-> Applies to Equipment Management 29.0.0.0 (not released). Facts are taken from the repository on branch feature/FR-060-developer-documentation; nothing is verified in a Business Central sandbox.
+> Applies to Equipment Management 29.0 (released as 29.0.128 on 2026-12-04). Facts are taken from the repository on branch feature/FR-060-developer-documentation; nothing is verified in a Business Central sandbox.
 
 This page lists the four API pages with their properties, fields and bound actions, copied from `app/src/API`. Every request sample is marked TODO(verify): no call was made against a Business Central environment. The user view of the same API is in [Using the API](../user-guide/using-the-api.md).
 

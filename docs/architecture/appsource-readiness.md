@@ -1,6 +1,6 @@
 # AppSource readiness
 
-> Applies to Equipment Management 29.0.0.0 (not released). Facts are taken from the repository on branch feature/FR-060-developer-documentation; nothing is verified in a Business Central sandbox.
+> Applies to Equipment Management 29.0 (released as 29.0.128 on 2026-12-04). Facts are taken from the repository on branch feature/FR-060-developer-documentation; nothing is verified in a Business Central sandbox.
 
 **Not ready for submission.** The manifest has no privacy statement, EULA, help, url or logo, the object ID range and the affix are not registered with Microsoft, the app is not signed, and nothing was published or tested in a Business Central environment.
 
@@ -53,7 +53,7 @@ The steps are tracked in [`docs/TODO.md`](../TODO.md), section "AppSource FAILs"
 - Manifest properties, `supportedLocales` and the Application Insights connection string: Phase 3 of the exception register in [FR-061](../features/FR-061-code-quality-compliance.md).
 - Register the affix and a real ID range, remove the CI ruleset, restore test-app analysis: Phase 4 of the same register.
 - Review of `resourceExposurePolicy`: listed in `docs/TODO.md` with no phase assigned.
-- Version, release creation and upgrade checklist: [FR-049](../features/FR-049-release-management.md). No release exists yet.
+- Version, release creation and upgrade checklist: [FR-049](../features/FR-049-release-management.md). First GitHub release: [29.0.128](https://github.com/miguelcarvalho17-dev/equipment-management/releases/tag/29.0.128); nothing submitted to AppSource.
 - Pipeline and analyzers: [FR-048](../features/FR-048-automated-build-pipeline.md).
 - Digital signature and the match with the Partner Center offer (release steps).
 

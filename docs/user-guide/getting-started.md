@@ -96,7 +96,7 @@ The app is available in English, Portuguese (Portugal) and Spanish (Spain). The 
 ## What to know
 
 - A user without a permission set gets a permission error when opening an equipment page.
-- The app is not released yet, and the steps are not verified in a sandbox.
+- The app is released on GitHub as [29.0.128](https://github.com/miguelcarvalho17-dev/equipment-management/releases/tag/29.0.128). It is not on AppSource.
 
 ## Related
 

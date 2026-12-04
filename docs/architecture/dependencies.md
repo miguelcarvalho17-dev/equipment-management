@@ -1,6 +1,6 @@
 # Dependencies and supported versions
 
-> Applies to Equipment Management 29.0.0.0 (not released). Facts are taken from the repository on branch feature/FR-063-dependency-management; nothing is verified in a Business Central sandbox.
+> Applies to Equipment Management 29.0 (released as 29.0.128 on 2026-12-04). Facts are taken from the repository on branch feature/FR-063-dependency-management; nothing is verified in a Business Central sandbox.
 
 In this article:
 

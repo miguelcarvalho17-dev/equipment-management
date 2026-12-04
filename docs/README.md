@@ -1,6 +1,6 @@
 # Equipment Management documentation
 
-> Applies to Equipment Management 29.0.0.0 (not released). Facts are taken from the repository on branch feature/FR-060-developer-documentation; nothing is verified in a Business Central sandbox.
+> Applies to Equipment Management 29.0 (released as 29.0.128 on 2026-12-04). Facts are taken from the repository on branch feature/FR-060-developer-documentation; nothing is verified in a Business Central sandbox.
 
 This is the entry point to all documentation of the repository. The developer documentation (FR-060) describes the architecture, the extension structure, the CI/CD process, the testing strategy, the API and the AppSource readiness. The user guide (FR-059) is for end users and administrators.
 

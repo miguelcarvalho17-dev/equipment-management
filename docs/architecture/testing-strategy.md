@@ -1,6 +1,6 @@
 # Testing strategy
 
-> Applies to Equipment Management 29.0.0.0 (not released). Facts are taken from the repository on branch feature/FR-060-developer-documentation; nothing is verified in a Business Central sandbox.
+> Applies to Equipment Management 29.0 (released as 29.0.128 on 2026-12-04). Facts are taken from the repository on branch feature/FR-060-developer-documentation; nothing is verified in a Business Central sandbox.
 
 The app has a separate test app in `test/` with 38 test codeunits and 578 test procedures, plus 6 helper codeunits. Tests run in CI through AL-Go. This page describes the test layers, the conventions, the coverage targets, how the tests run and what is not covered.
 
