@@ -10,9 +10,12 @@ rec/
 .vscode/*.local.json
 .DS_Store
 
-# Private: Claude agents/skills and launch configs
-.claude/
+# Private: launch configs
 launch.json
+
+# Claude Code: agents, skills, hooks and settings.json are shared; local settings and scratch work are not
+.claude/settings.local.json
+.claude/work/
 
 # AL extension caches
 .alcache/

@@ -52,10 +52,9 @@ If the Target row is still a placeholder or holds anything other than `AppSource
 
 Any request that adds, changes or fixes AL code runs through the `al-feature` skill (planner → developer → reviewer → docs). The main agent orchestrates, is the only one that talks to the user, and is the only writer of `DECISIONS.md`.
 
-Project overrides to the skill:
-- **Plans live in `docs/plans/<feature>.md`** (committed, named after the feature, e.g. `FR-037-<name>.md`), not in `.claude/work/` (that folder is gitignored). The plan is the handoff file and is later posted on the GitHub issue.
-- **Human approval of the plan:** after the planner returns `STATUS: PLAN`, show the user the plan summary and wait for approval before starting `al-developer`.
-- There is no separate event-finder, tester or AppSource-validator agent. The planner verifies events with `al_symbolsearch`, the developer writes and compiles the tests, and the reviewer checks the AppSource rules. Say in reports that no separate AppSource validation ran.
+The skill holds the pipeline steps (plan in `docs/plans/<feature>.md`, user approval of the plan before `al-developer`, review loop, docs). The plan is the handoff file and is later posted on the GitHub issue.
+
+There is no separate event-finder, tester or AppSource-validator agent. The planner verifies events with `al_symbolsearch`, the developer writes and compiles the tests, and the reviewer checks the AppSource rules. Say in reports that no separate AppSource validation ran.
 
 Subagents cannot ask the user anything. When they need a human decision they return `BLOCKED:` with two options and a recommendation.
 
@@ -66,6 +65,7 @@ Subagents cannot ask the user anything. When they need a human decision they ret
 - Create the branch first, before any planning or other work on a feature: name it after the feature, cut it from an up-to-date `main`, and create it both locally and on GitHub (`git checkout -b <branch>` then `git push -u origin <branch>`). Pushing this empty branch is the one push allowed without asking.
 - Merge into `main` only through a pull request. Do not merge or push to `main` yourself; open the PR and leave the merge to the user.
 - Commit and push only when the user asks. Subagents never commit or push.
+- Enforced by a `PreToolUse` hook (`.claude/hooks/guard-git.sh`): no commit or push on `main`, no push to `main`, and `repo_checks.py` must pass before a commit or push. A second hook asks before `app.json`, `AppSourceCop.json` or a ruleset is edited.
 - After a commit and push on a feature, fix or chore branch, create the pull request into `main` (`gh pr create`) right away, without asking again. The PR description links the GitHub issue (`Closes #<n>`) and summarizes what changed, the review verdict, the build result and what is not verified. Leave the merge to the user.
 - Once a branch is merged into `main`, delete it locally and on GitHub (`git branch -d <branch>` and `git push origin --delete <branch>`), after updating local `main` with `git checkout main && git pull`.
 

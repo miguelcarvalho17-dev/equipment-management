@@ -61,6 +61,17 @@ Each requirement has a plan in `docs/plans/`, a feature document in `docs/featur
 
 More detail: the [architecture overview](docs/architecture/README.md) (modules, data model, key flows), the [object inventory](docs/architecture/extension-structure.md), the [API](docs/api/README.md) and [events](docs/api/events.md), and [CI/CD](docs/setup/ci-cd.md). Design decisions are logged in [`DECISIONS.md`](DECISIONS.md) and the project rules are in [`CLAUDE.md`](CLAUDE.md).
 
+## AI-assisted workflow
+
+Features are built with [Claude Code](https://claude.com/claude-code) and a small agent team. The configuration lives in [`.claude/`](.claude/), and the rules every agent follows are in [`CLAUDE.md`](CLAUDE.md).
+
+- **Agents** ([`.claude/agents/`](.claude/agents/)): `al-planner` turns a request into a verified plan, `al-developer` implements and compiles it, `al-reviewer` checks the diff independently, and `al-docs` writes the changelog and docs. Each runs in its own context with only the tools it needs.
+- **Skills** ([`.claude/skills/`](.claude/skills/)): `al-feature` runs the pipeline (plan → user approval → code → review → docs), `al-patterns` holds the AL conventions with examples, and `al-review-checklist` is the reviewer's checklist.
+- **Hooks** ([`.claude/hooks/`](.claude/hooks/), wired in [`.claude/settings.json`](.claude/settings.json)): block commits and pushes on or to `main`, run `repo_checks.py` before a commit or push, and ask before `app.json`, `AppSourceCop.json` or a ruleset is edited. Publishing and sign-in tools of the AL MCP server are denied.
+- **MCP servers** ([`.mcp.json`](.mcp.json)): the AL Language server (compile, diagnostics, symbol search) and Microsoft Learn.
+
+The hooks need `jq` and `python3`. The AL MCP server is started by a local launcher at `~/.local/bin/al-mcp` that runs `altool.dll launchmcpserver` from the installed AL Language extension.
+
 ## Screenshots
 
 Screenshots of the Equipment Card, the Role Center and the reports will be added here. Until then, the [user guide](docs/user-guide/README.md) describes every page, and **Create Demo Data** on Equipment Setup gives you sample data to look at.
