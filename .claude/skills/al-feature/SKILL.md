@@ -62,6 +62,7 @@ Then run `python3 .github/scripts/repo_checks.py --base origin/main --branch <br
   - Open items: MINOR findings, anything not verified, later phases
 - Before any commit or push the user asked for, run `repo_checks.py` again (same command as step 4) and report its result. CI runs it as "Repo checks", and a `PreToolUse` hook (`.claude/hooks/guard-git.sh`) blocks `git commit` / `git push` while it fails.
 - Do not commit or push unless the user asks.
+- When the user reports the PR merged, run the `close-feature` skill.
 
 ## Rules for you
 
