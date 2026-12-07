@@ -74,7 +74,31 @@ The hooks need `jq` and `python3`. The AL MCP server is started by a local launc
 
 ## Screenshots
 
-Screenshots of the Equipment Card, the Role Center and the reports will be added here. Until then, the [user guide](docs/user-guide/README.md) describes every page, and **Create Demo Data** on Equipment Setup gives you sample data to look at.
+All screenshots were taken in a Business Central 29 sandbox with the data from **Create Demo Data** on Equipment Setup. The [user guide](docs/user-guide/README.md) describes every page.
+
+**Role Center:** KPI tiles for equipment, warranty, planned maintenance and costs, with overdue maintenance shown in red ([help](docs/help/FR-038-enhanced-role-center.md)).
+
+![Equipment Manager Role Center](docs/images/role-center.jpg)
+
+**Insights:** equipment by category and by status, and maintenance cost by category ([help](docs/help/FR-009-dashboard-kpis.md)).
+
+![Role Center charts](docs/images/role-center-charts.jpg)
+
+**Equipment List:** status and warranty status colours, with the FactBox showing the current assignment ([help](docs/help/FR-007-equipment-list-management.md)).
+
+![Equipment List](docs/images/equipment-list.jpg)
+
+**Equipment Card:** general, assignment, purchase and warranty details ([help](docs/help/FR-008-equipment-card.md)).
+
+![Equipment Card](docs/images/equipment-card.jpg)
+
+**Assignment history:** every assignment of equipment to an employee, active and closed ([help](docs/help/FR-006-assignment-history-tracking.md)).
+
+![Equipment Assignments](docs/images/assignments.jpg)
+
+**Maintenance:** preventive, corrective, inspection and upgrade records ([help](docs/help/FR-011-maintenance-history.md)).
+
+![Equipment Maintenance](docs/images/maintenance.jpg)
 
 ## Installation
 
