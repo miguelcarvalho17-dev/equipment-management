@@ -16,17 +16,35 @@ root="${CLAUDE_PROJECT_DIR:-$(pwd)}"
 cd "$root" || exit 0
 branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
 
-if [ "$branch" = "main" ]; then
-  echo "Blocked: you are on main. main is protected: work on feature/<id>-<name>, fix/<name> or chore/<name> cut from an up-to-date main, and merge through a pull request." >&2
-  exit 2
-fi
+# Split chains (; && || | newlines) so each git command is judged on its own words.
+segments=$(printf '%s' "$cmd" | tr '\n' ';' | sed -E 's/(&&|\|\||\|)/;/g' | tr ';' '\n')
+git_re='git([[:space:]]+-C[[:space:]]+[^[:space:]]+)?[[:space:]]+'
+push_segments=$(printf '%s\n' "$segments" | grep -E "${git_re}push\b")
+commit_segments=$(printf '%s\n' "$segments" | grep -E "${git_re}commit\b")
 
-# Look only at the git push command itself: split chains (; && || | newlines) so "main" in a later command does not count.
-push_segments=$(printf '%s' "$cmd" | tr '\n' ';' | sed -E 's/(&&|\|\||\|)/;/g' | tr ';' '\n' \
-  | grep -E 'git([[:space:]]+-C[[:space:]]+[^[:space:]]+)?[[:space:]]+push\b')
 if printf '%s\n' "$push_segments" | grep -Eq '([[:space:]]|:)main([[:space:]]|$)'; then
   echo "Blocked: push to main. Push the branch and open a pull request into main (gh pr create); the user merges it." >&2
   exit 2
+fi
+
+if [ "$branch" = "main" ]; then
+  on_main="Blocked: you are on main. main is protected: work on feature/<id>-<name>, fix/<name> or chore/<name> cut from an up-to-date main, and merge through a pull request."
+  # A commit on main is allowed only when the same command first switches to a new branch.
+  if [ -n "$commit_segments" ] && ! printf '%s\n' "$segments" | grep -Eq "${git_re}(checkout[[:space:]]+-b|switch[[:space:]]+-c)\b"; then
+    echo "$on_main" >&2
+    exit 2
+  fi
+  # A push from main must name the remote and a branch other than main ("git push -u origin chore/x").
+  while IFS= read -r seg; do
+    [ -z "$seg" ] && continue
+    args=$(printf '%s' "$seg" | sed -E "s/.*${git_re}push//" | tr -s ' \t' '\n' | grep -vE '^(-|$)')
+    positional=$(printf '%s\n' "$args" | grep -c .)
+    # "HEAD" or "@" as the refspec would push main itself.
+    if [ "$positional" -lt 2 ] || printf '%s\n' "$args" | sed 1d | grep -Eq '^(HEAD|@)(:|$)'; then
+      echo "$on_main" >&2
+      exit 2
+    fi
+  done <<< "$push_segments"
 fi
 
 # The first push of an empty branch (no commits ahead of origin/main) is allowed without checks.
