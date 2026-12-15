@@ -71,13 +71,7 @@ Subagents cannot ask the user anything. When they need a human decision they ret
 
 ## Closing a feature issue
 
-When a feature's PR is merged and its GitHub issue is closed, comment on the issue (`gh issue comment <n> --body-file <file>`), following the FR-001 to FR-003 pattern. This is posting on the user's behalf, so it is only done when the user reports the merge or asks for it:
-1. **Delivery summary:** what was built, the PR link and merge commit, review verdict, what is not verified yet (sandbox, tests), and links to the plan, feature doc, user help and changelog on `main`.
-2. **Technical plan (full text):** the whole `docs/plans/<feature>.md` inside `<details><summary>path</summary>`.
-3. **Feature documentation and user help (full text):** `docs/features/<feature>.md` and `docs/help/<feature>.md`, each inside its own `<details>` block. Include an events report (`docs/plans/<feature>-events.md`) here only when one exists.
-
-**Exactly three separate comments, in this order, one `gh issue comment` each. Never merge two parts into one comment** (not even to save a call), and never post a different number of comments. Each of parts 2 and 3 starts with its heading (`## Technical plan (full text)`, `## Feature documentation and user help (full text)`). Part 1 follows the structure of the latest closed issue's summary: `## Delivery summary`, "What was built", "Documents (on `main`)" links, workflow line, validation verdict line, "Open items". Before posting, read the comments of the most recent closed feature issue (`gh issue view <n> --json comments`) and match them; where the old summary names an AppSource validator verdict that no longer exists, write "No separate AppSource validation run" instead.
-A comment is limited to 65,536 characters. Only when one part alone would exceed it, split that part into numbered continuation comments (e.g. "(part 2)").
+When a feature's PR is merged, run the `close-feature` skill. It posts exactly three comments on the issue (delivery summary, full plan, full feature doc and user help; continuation comments only when one part exceeds GitHub's limit) through `.claude/skills/close-feature/close_feature.py`. This posts on the user's behalf, so run it only when the user reports the merge or asks for it.
 
 ## Autonomy levels
 

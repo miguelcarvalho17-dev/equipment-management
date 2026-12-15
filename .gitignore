@@ -20,3 +20,6 @@ launch.json
 # AL extension caches
 .alcache/
 rad.json
+
+# Python caches
+__pycache__/
